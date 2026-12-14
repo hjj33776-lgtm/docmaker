@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://forms.pickteller.com/sitemap.xml
