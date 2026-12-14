@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내용증명 양식 무료 작성 (대금·환불·보증금) — 1분 서식 자판기</title>
+<meta name="description" content="돈 안 갚는 거래처, 환불 거부, 보증금 미반환 때 보낼 내용증명을 1분 만에 완성해 A4로 인쇄·PDF 저장하세요. 회원가입·결제 없이 무료, 입력값은 브라우저 안에서만 처리됩니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="내용증명 양식 무료 작성 (대금·환불·보증금) — 1분 서식 자판기">
+<meta property="og:description" content="돈 안 갚는 거래처, 환불 거부, 보증금 미반환 때 보낼 내용증명을 1분 만에 완성해 A4로 인쇄·PDF 저장하세요. 회원가입·결제 없이 무료, 입력값은 브라우저 안에서만 처리됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://forms.pickteller.com/content-certified/">
+<meta property="og:site_name" content="1분 서식 자판기">
+<meta property="og:image" content="https://forms.pickteller.com/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://forms.pickteller.com/content-certified/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M9 8h10l4 4v12H9z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12 15h8M12 19h6' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "1분 서식 자판기",
+  "url": "https://forms.pickteller.com/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "내용증명, 지급명령 신청서, 용역계약서, 차용증, 임금체불 요구서, 개인정보 삭제요구서를 브라우저에서 바로 작성해 A4로 인쇄·PDF 저장하는 무료 문서 작성 보조 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": "6종 표준 서식 자동 조립, 인지액·지연손해금 자동 계산, 개인정보 서버 전송 없음, 회원가입 없음"
+}
+</script>
+</head>
+<body data-doc="notice">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#notice">
+      <span class="brand-mark" aria-hidden="true">서</span>
+      <span>
+        <span class="brand-name">1분 서식 자판기</span>
+        <span class="brand-sub">내용증명 · 지급명령 · 계약서 · 요구서</span>
+      </span>
+    </a>
+    <span class="top-spacer"></span>
+    <span class="badge-safe" title="입력한 내용은 브라우저 메모리에만 있습니다">
+      <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 4v4.2c0 3.2-2.1 5.6-5 6.3-2.9-.7-5-3.1-5-6.3V4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      서버 전송·저장 없음
+    </span>
+    <button class="btn btn-ghost btn-sm no-print" id="btnInfo" type="button">이용 안내</button>
+    <button class="btn btn-primary no-print" id="btnPrint" type="button">인쇄 · PDF 저장</button>
+  </div>
+</header>
+
+<!-- 초보자 안내: 기본은 한 줄 요약만, 필요할 때만 펼친다 -->
+<div class="quickbar no-print" id="quickbar" hidden>
+  <div class="quickbar-in">
+    <span class="qb-steps"><b>1</b> 서식 고르기 <i>›</i> <b>2</b> 별표(<span class="qb-star">*</span>) 칸만 채우기 <i>›</i> <b>3</b> 인쇄 · PDF</span>
+    <button class="qb-more" id="qbMore" type="button">3분 안내 보기</button>
+    <button class="qb-close" id="qbClose" type="button" aria-label="안내 줄 닫기">×</button>
+  </div>
+</div>
+
+<div class="mobile-tabs no-print" role="group" aria-label="화면 전환">
+  <button type="button" data-pane="form" aria-pressed="true">작성하기</button>
+  <button type="button" data-pane="preview" aria-pressed="false">미리보기</button>
+</div>
+
+<main class="app" id="app" data-pane="form">
+<noscript class="seo-fallback" style="display:block;padding:16px 18px;font-size:13px;line-height:1.7;color:#344054">
+<h2 style="font-size:15px;margin:0 0 6px">내용증명 — 돈 안 갚는 거래처, 환불 거부, 보증금 안 주는 집주인에게 보내는 첫 통지서</h2>
+<p style="margin:0 0 6px">거래·계약 사실과 요구 사항을 정리해 우체국 내용증명으로 발송할 수 있는 형식으로 만듭니다. 발송 사실과 문서 내용이 우체국에 의해 증명되어, 이후 지급명령·소송의 증거가 됩니다.</p>
+<p style="margin:0 0 10px">작성 화면을 쓰려면 브라우저에서 자바스크립트를 켜 주세요. 입력값은 서버로 전송·저장되지 않고, 만든 문서는 A4로 인쇄하거나 PDF로 저장하면 됩니다.</p>
+<h3 style="font-size:14px;margin:12px 0 4px">내용증명, 이렇게 보내세요</h3>
+<p style="margin:0 0 6px">걸리는 시간 · 준비 10분 · 도착 보통 1~3일 / 드는 비용 · 등기우편 요금 + 내용증명 수수료(등본 1매 1,300원부터)</p>
+<ol style='margin:0 0 10px;padding-left:18px'>
+<li><b>먼저 PDF로 저장</b> — 오른쪽 미리보기 위의 인쇄 · PDF 저장을 누르고, 인쇄 대상에서 "PDF로 저장"을 고릅니다. 인쇄 설정에서 머리글/바닥글은 꼭 꺼 주세요(우체국 업로드 규격에 필요).</li>
+<li><b>인터넷우체국에서 접수</b> — 인터넷우체국(service.epost.go.kr) 로그인 → 우편 → 내용증명 → 신청하기 → 만든 PDF 업로드 → 받는 사람 주소 입력 → 결제. 인터넷우체국 운영 안내에 따라 온라인 접수할 수 있습니다.</li>
+<li><b>우체국 창구로 가도 됩니다</b> — 휴대폰·프린터가 불편하면 가까운 우체국에 3부(보내는 사람 보관용 · 우체국 보관용 · 받는 사람 배달용)를 출력해 가서 "내용증명으로 보내주세요"라고 하면 됩니다.</li>
+<li><b>보낸 기록 남기기</b> — 접수증의 등기번호를 저장하고, 배달조회 화면을 캡처해 두세요. 나중에 지급명령·소송에서 "언제 보냈고 언제 도착했는지"를 증명하는 자료가 됩니다. 다만 최고(내용증명) 후 6개월 이내에 재판상 청구·가압류 등을 해야 시효중단 효력이 유지됩니다(민법 제174조).</li>
+<li><b>기한이 지나면 다음 단계</b> — 상대가 기한까지 이행하지 않으면 분쟁 성격에 맞춰 다음 절차를 진행하세요. 미수금·환불·보증금은 이 도구의 지급명령 신청서, 임금 문제는 노동청 진정, 층간소음은 관리사무소·이웃사이센터 상담 등 각 안내를 따릅니다.</li>
+</ol>
+<h3 style="font-size:14px;margin:12px 0 4px">자주 나오는 어려운 말</h3><dl style="margin:0">
+<dt><b>내용증명</b></dt><dd style='margin:0 0 6px'>우체국이 "이런 내용의 편지를 언제 보냈는지"를 대신 보관·증명해 주는 등기우편입니다. 그 자체로 돈을 받아내지는 못하지만, 재촉한 기록이 남아 나중에 법적 절차에서 유리해집니다.</dd>
+<dt><b>최고(催告)</b></dt><dd style='margin:0 0 6px'>"이 날까지 갚아라"라고 공식적으로 요구하는 것입니다. 기한을 정해 요구해야 상대가 늦어진 책임(지연손해금)을 물을 수 있습니다.</dd>
+<dt><b>지연손해금</b></dt><dd style='margin:0 0 6px'>약속한 날을 넘겨 갚을 때 붙는 이자입니다. 당사자가 정한 이율이 먼저 적용되고, 없으면 법정이율(민법 연 5%·상사 연 6%)을 따릅니다.</dd>
+<dt><b>가압류</b></dt><dd style='margin:0 0 6px'>상대가 재산을 빼돌리지 못하게 미리 묶어 두는 절차입니다. 금액이 크면 내용증명 뒤에 검토합니다.</dd>
+</dl>
+<h3 style="font-size:14px;margin:12px 0 4px">다른 서식</h3><ul style="margin:0;padding-left:18px">
+<li><a href="/payment-order/">지급명령 신청서</a> — 내용증명을 무시당했을 때, 변호사 없이 법원에서 지급명령을 받아내는 신청서</li>
+<li><a href="/service-contract/">용역(프리랜서) 계약서</a> — 일은 하는데 계약서가 없어 대금·저작권·수정 범위로 싸우는 일을 막는 표준 계약서</li>
+<li><a href="/iou/">차용증(금전소비대차계약서)</a> — 현금 빌려주고 카톡만 남기는 대신, 이자·변제기·지연이자까지 못 박는 문서</li>
+<li><a href="/unpaid-wages/">임금 체불 지급 요구서</a> — 월급이 안 들어왔을 때, 사장에게 보내는 최고장 + 노동청 진정 준비물</li>
+<li><a href="/privacy-takedown/">개인정보 삭제·처리정지 요구서</a> — 내 번호·사진·후기가 엉뚱한 사이트에 올라가 있을 때, 지우게 만드는 요구서</li>
+</ul>
+<p style="margin:12px 0 0;color:#667085">1분 서식 자판기는 법률 자문·대리 서비스가 아닙니다. 공개된 법령과 표준 서식 구조를 참고해 문서 작성을 돕는 도구이며, 구체적인 사안의 판단·소송 수행은 전문가와 상담하시기 바랍니다.</p>
+</noscript>
+
+  <nav class="rail no-print" aria-label="서식 종류">
+    <div class="rail-title">서식 고르기</div>
+    <div class="doclist" id="doclist"></div>
+  </nav>
+
+  <section class="panel" aria-label="입력">
+    <div class="panel-head">
+      <h1 id="docTitle">내용증명</h1>
+      <p id="docDesc"></p>
+    </div>
+    <div class="form" id="form"></div>
+    <div style="padding:0 18px 18px">
+      <div class="hints" id="hints" hidden></div>
+      <div class="guide" id="guide"></div>
+      <div class="steps no-print">
+        <h3>보내기 전 체크리스트</h3>
+        <ol id="checklist"></ol>
+      </div>
+      <details class="acc no-print">
+        <summary>법적 근거·주의사항</summary>
+        <div class="acc-body" id="notes"></div>
+      </details>
+      <details class="acc no-print">
+        <summary>이 도구가 하는 일 / 하지 않는 일</summary>
+        <div class="acc-body">
+          <p><b>합니다</b> — 공개된 법령과 표준 서식 구조에 맞춰 문장을 조립하고, 인지액·이자 같은 계산을 대신하며, A4 규격으로 인쇄·PDF 저장을 돕습니다.</p>
+          <p><b>하지 않습니다</b> — 법률 상담, 사안의 승패 판단, 소송 대리, 법원 제출 대행. 이 도구는 <b>문서 작성 보조 도구</b>이며 변호사법상 법률사무를 수행하지 않습니다.</p>
+          <p><b>개인정보</b> — 입력값은 브라우저 안에서만 쓰이고 서버·쿠키·저장소 어디에도 남지 않습니다. 창을 닫거나 새로고침하면 사라지므로, 필요한 내용은 인쇄·PDF로 보관하세요.</p>
+        </div>
+      </details>
+    </div>
+    <div class="panel-actions no-print">
+      <button class="btn btn-sm" id="btnSample" type="button">예시로 채우기</button>
+      <button class="btn btn-sm btn-ghost" id="btnClear" type="button">입력 지우기</button>
+      <span class="grow"></span>
+      <button class="btn btn-sm" id="btnCopy" type="button">텍스트 복사</button>
+      <button class="btn btn-primary btn-sm" id="btnPrint2" type="button">인쇄 · PDF</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage" aria-label="미리보기">
+    <div class="stage-head no-print">
+      <h2>미리보기</h2>
+      <span class="hint">A4 · 실제 인쇄 결과와 같습니다</span>
+      <span class="stage-tools"><button class="btn btn-sm" id="btnZoom" type="button">크게 보기</button></span>
+    </div>
+    <div class="paper-wrap">
+      <article class="paper" id="paper" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <div class="footer-note no-print">
+    <b>1분 서식 자판기</b>는 법률 자문·대리 서비스가 아닙니다. 공개된 법령과 표준 서식 구조를 참고해 문서 작성을 돕는 도구이며,
+    구체적인 사안의 판단·소송 수행은 변호사·법무사 등 전문가와 상담하시기 바랍니다. 법령 개정과 관할·비용은 접수 전에 법원·기관에서 다시 확인하세요.
+    모든 입력값은 사용자의 브라우저에서만 처리되며 어디에도 전송·저장되지 않습니다.
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-card">
+    <h2 id="modalTitle">쓰기 전에 30초만 확인하세요</h2>
+    <ol class="modal-steps">
+      <li><b>서식 고르기</b> — 지금 상황과 가장 가까운 것을 고르세요. 유형(대금·환불·보증금 등)을 먼저 고르면 본문이 그에 맞게 자동으로 만들어집니다.</li>
+      <li><b>별표(<span class="qb-star">*</span>) 칸만 채우기</b> — 빈 칸은 미리보기에 밑줄로 표시되고, 다 채우면 사라집니다. 막히면 칸 아래 회색 설명을 읽거나 <b>예시로 채우기</b>로 실제 예시를 보세요.</li>
+      <li><b>인쇄 · PDF 저장</b> — 미리보기 위 버튼을 누르고 인쇄 창에서 <b>PDF로 저장</b>을 고르세요. 내는 방법은 서식마다 <b>이 문서, 이렇게 내세요</b>에 단계별로 있습니다.</li>
+    </ol>
+
+    <details class="modal-more">
+      <summary>이 도구는 무엇인가요 (법률 자문 아님)</summary>
+      <p>이 도구는 <b>법률 자문이나 대리가 아닙니다.</b> 변호사가 아닌 사람이 만든 <b>문서 작성 보조 도구</b>로, 공개된 법령 조문과 표준 서식 구조를 참고해 문장을 조립해 줍니다. 사안의 승패 판단, 소송 대리, 협상 대행은 변호사법상 변호사만 할 수 있는 일이며 이 도구는 그 일을 하지 않습니다.</p>
+    </details>
+
+    <details class="modal-more">
+      <summary>입력한 내용은 어디로 가나요</summary>
+      <ul>
+        <li>모든 입력값은 <b>지금 쓰고 있는 브라우저 안에서만</b> 처리됩니다. 서버 전송·쿠키·저장소 저장이 없습니다.</li>
+        <li>새로고침하거나 창을 닫으면 입력값은 <b>복구되지 않습니다.</b> 완성한 문서는 인쇄 또는 PDF로 저장해 두세요.</li>
+        <li>주민등록번호·계좌번호처럼 꼭 필요한 경우가 아니면 입력하지 않아도 됩니다. 꼭 필요하면 인쇄 후 손으로 적는 편이 안전합니다.</li>
+      </ul>
+    </details>
+
+    <details class="modal-more">
+      <summary>문서의 정확성과 한계</summary>
+      <ul>
+        <li>서식은 2026년 12월 기준 법령을 참고했습니다. 이후 법령이 바뀌거나 관할·인지액·송달료가 달라질 수 있으니 접수 전에 법원·기관에서 확인하세요.</li>
+        <li>사실관계와 금액은 작성자가 확인해야 합니다. 허위 내용을 적으면 책임은 작성자에게 돌아갑니다.</li>
+        <li>금액이 크거나 다툼이 복잡한 사안은 전문가 상담을 권합니다. <a href="https://www.klac.or.kr" target="_blank" rel="noopener">대한법률구조공단</a>(132)에서 무료 상담을 받을 수 있습니다.</li>
+      </ul>
+    </details>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="modalClose" type="button">확인했습니다</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/util.js"></script>
+<script src="/assets/docs.js"></script>
+<script src="/assets/guide.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

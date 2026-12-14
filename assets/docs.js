@@ -321,7 +321,7 @@
       ], default: 'split' },
       { key: 'advanceRate', label: '착수금 비율(%)', type: 'text', group: '대금', ph: '30', onlyIf: function (s) { return (s.payTerms || 'split') === 'split'; } },
       { key: 'payDueDays', label: '검수 후 지급 기한(일)', type: 'text', group: '대금', ph: '7', help: '실무에서는 7~14일이 무난합니다. 하도급법 적용 거래는 60일을 넘길 수 없습니다.' },
-      { key: 'delayRate', label: '대금 지연 시 이자(연 %)', type: 'text', group: '대금', ph: '12' },
+      { key: 'delayRate', label: '대금 지연 시 이자(연 %)', type: 'text', group: '대금', ph: '12', default: '12', help: '비워 두지 않도록 12%를 미리 넣어 두었습니다. 이자제한법상 최고 20%까지 정할 수 있습니다.' },
       { key: 'copyright', label: '저작권·성과물 귀속', type: 'select', group: '권리', options: [
         { v: 'license', t: '을에게 저작권, 갑에게 사용권(2차 수정 가능)' },
         { v: 'transfer', t: '갑에게 저작권 전부 양도(대금 완납 시)' },
@@ -459,7 +459,7 @@
         { v: 'monthly', t: '매월 원리금 균등 분할' },
         { v: 'interest_only', t: '이자만 매월, 원금은 만기' }
       ], default: 'lump' },
-      { key: 'delayRate', label: '지연손해금(연 %)', type: 'text', group: '조건', ph: '12' },
+      { key: 'delayRate', label: '지연손해금(연 %)', type: 'text', group: '조건', ph: '12', default: '12', help: '약정이 없으면 법정이율(민법 연 5%·상사 연 6%)이 적용됩니다. 12%를 미리 넣어 두었으니 필요하면 고치세요.' },
       { key: 'collateral', label: '담보·보증 (선택)', type: 'text', group: '보강', ph: '예: 연대보증인 김철수(010-0000-0000)' },
       { key: 'specialTerms', label: '특약 사항 (선택)', type: 'textarea', group: '보강', ph: '예: 2027년 3월까지 일부 상환 시 잔액에 대해서만 이자를 계산한다.' },
       { key: 'issueDate', label: '작성일', type: 'date', group: '보강', required: true }

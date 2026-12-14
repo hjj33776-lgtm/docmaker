@@ -5,10 +5,99 @@
   var DOCS = window.DOCS || [];
   var state = {};           // docId -> {key: value}
   var currentId = null;
-  var SESSION_SEEN_NOTICE = false;
+
+  /* 서식별 공유·검색 주소 (정적 페이지 /slug/ + ?doc= 별칭) */
+  var ROUTES = {
+    notice: {
+      slug: 'content-certified',
+      aliases: ['notice', 'cert', 'certify', 'certification', 'content-certified', 'jeungmyeong'],
+      title: '내용증명 양식 무료 작성 (대금·환불·보증금) — 1분 서식 자판기',
+      desc: '돈 안 갚는 거래처, 환불 거부, 보증금 미반환 때 보낼 내용증명을 1분 만에 완성해 A4로 인쇄·PDF 저장하세요. 회원가입·결제 없이 무료, 입력값은 브라우저 안에서만 처리됩니다.'
+    },
+    payment_order: {
+      slug: 'payment-order',
+      aliases: ['payment_order', 'payment', 'payment-order', 'order', 'jigeup'],
+      title: '지급명령 신청서 무료 작성 (인지액 자동 계산) — 1분 서식 자판기',
+      desc: '미수금을 빠르게 받아내는 지급명령 신청서를 1분 만에 작성하고 인지액·송달료를 자동 계산하세요. 전자소송 접수 방법까지 단계별로 안내합니다.'
+    },
+    service_contract: {
+      slug: 'service-contract',
+      aliases: ['service_contract', 'service-contract', 'service', 'contract'],
+      title: '프리랜서·용역 계약서 양식 무료 작성 — 1분 서식 자판기',
+      desc: '작업 범위·수정 횟수·대금·저작권·지연손해금을 담은 용역계약서를 1분 만에 완성하세요. 분쟁을 막는 조항이 미리 들어 있고, A4로 바로 인쇄·PDF 저장됩니다.'
+    },
+    loan: {
+      slug: 'iou',
+      aliases: ['loan', 'iou', 'borrow', 'money-loan'],
+      title: '차용증 양식 무료 작성 (이자·상환일 자동 계산) — 1분 서식 자판기',
+      desc: '돈을 빌려줄 때 필요한 차용증을 1분 만에 작성하세요. 이자·지연손해금·상환 방법이 자동으로 계산되고 A4로 바로 인쇄·PDF 저장됩니다.'
+    },
+    wage: {
+      slug: 'unpaid-wages',
+      aliases: ['wage', 'unpaid', 'unpaid-wages', 'wages', 'imgeum'],
+      title: '임금체불 지급 요구서 무료 작성 — 1분 서식 자판기',
+      desc: '밀린 월급·퇴직금을 요구하는 임금체불 지급 요구서를 1분 만에 작성하세요. 노동청 진정 절차와 증거 준비 방법을 단계별로 안내합니다.'
+    },
+    privacy: {
+      slug: 'privacy-takedown',
+      aliases: ['privacy', 'privacy-takedown', 'takedown', 'delete', 'myeongye'],
+      title: '게시글·개인정보 삭제 요구서 무료 작성 — 1분 서식 자판기',
+      desc: '동의 없이 올라온 내 개인정보·게시글을 내려 달라는 삭제 요구서를 1분 만에 작성하세요. 사이트 운영자·개인정보보호위원회 신고 절차까지 안내합니다.'
+    }
+  };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  if (typeof window !== 'undefined') window.DOC_ROUTES = ROUTES;   // 빌드 도구가 서식별 주소·제목을 읽어 간다
+
+  var SITE = 'https://forms.pickteller.com';   // canonical·og는 배포 주소로 고정(미리보기 주소가 새지 않게)
+  function routeOf(id) { return ROUTES[id] || null; }
+  function slugPath(id) { var r = routeOf(id); return r ? '/' + r.slug + '/' : '/'; }
+  function idFromToken(t) {
+    if (!t) return null;
+    var key = String(t).trim().toLowerCase().replace(/^#/, '');
+    if (!key) return null;
+    if (ROUTES[key]) return key;
+    var hit = Object.keys(ROUTES).filter(function (k) { return ROUTES[k].aliases.indexOf(key) >= 0; })[0];
+    return hit || null;
+  }
+
+  /* 주소로 들어온 서식 판별 — /slug/ → ?doc= → #hash → body[data-doc] */
+  function resolveRoute() {
+    var path = (location.pathname || '/').replace(/^\/+|\/+$/g, '');
+    var bySlug = Object.keys(ROUTES).filter(function (k) { return ROUTES[k].slug === path; })[0];
+    if (bySlug) return { id: bySlug, clean: true };
+    var byQuery = idFromToken(new URLSearchParams(location.search).get('doc'));
+    if (byQuery) return { id: byQuery, clean: false, fromQuery: true };
+    var byHash = idFromToken(location.hash);
+    if (byHash) return { id: byHash, clean: false };
+    var byBody = idFromToken(document.body.getAttribute('data-doc'));
+    if (byBody) return { id: byBody, clean: true };
+    return { id: (DOCS[0] || {}).id, clean: false };
+  }
+
+  function setMeta(attr, name, value) {
+    var el = document.head.querySelector('meta[' + attr + '="' + name + '"]');
+    if (!el) { el = document.createElement('meta'); el.setAttribute(attr, name); document.head.appendChild(el); }
+    if (value) el.setAttribute('content', value);
+  }
+
+  function applyMeta(doc, keepRootCanonical) {
+    var r = routeOf(doc.id);
+    if (!r) return;
+    var abs = SITE + slugPath(doc.id);
+    document.title = r.title;
+    setMeta('name', 'description', r.desc);
+    setMeta('property', 'og:title', r.title);
+    setMeta('property', 'og:description', r.desc);
+    setMeta('name', 'twitter:title', r.title);
+    if (!keepRootCanonical) {
+      setMeta('property', 'og:url', abs);
+      var link = document.head.querySelector('link[rel="canonical"]');
+      if (link) link.setAttribute('href', abs);
+    }
+  }
+
 
   /* -------------------------------------------------- 날짜 기본값 */
   function isoPlus(days) {
@@ -93,13 +182,19 @@
     var box = $('#doclist');
     box.innerHTML = '';
     DOCS.forEach(function (d) {
-      var b = document.createElement('button');
+      // 버튼이 아니라 링크로 두면 주소를 공유·새 창으로 열 수 있고, 검색엔진도 서식별 페이지를 따라온다
+      var b = document.createElement('a');
       b.className = 'docbtn';
-      b.type = 'button';
+      b.href = slugPath(d.id);
       b.setAttribute('data-id', d.id);
       b.setAttribute('aria-current', 'false');
+      b.title = d.name + ' — ' + d.one;
       b.innerHTML = '<span class="d-name">' + U.esc(d.name) + '</span><span class="d-one">' + U.esc(d.one) + '</span>';
-      b.addEventListener('click', function () { selectDoc(d.id); });
+      b.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // 새 창으로 열기 존중
+        e.preventDefault();
+        selectDoc(d.id);
+      });
       box.appendChild(b);
     });
   }
@@ -230,8 +325,10 @@
     var box = $('#guide');
     if (!g) { box.innerHTML = ''; box.style.display = 'none'; return; }
     box.style.display = '';
-    var html = '<div class="guide-head"><div class="guide-title">' + U.esc(g.title) + '</div>' +
-      '<div class="guide-meta"><span>걸리는 시간 · ' + U.esc(g.time) + '</span><span>드는 비용 · ' + U.esc(g.cost) + '</span></div></div>';
+    var html = '<details class="guide" id="guideAcc"><summary class="guide-head">' +
+      '<span class="guide-title">' + U.esc(g.title) + '</span>' +
+      '<span class="guide-meta"><span>' + g.steps.length + '단계</span><span>걸리는 시간 · ' + U.esc(g.time) + '</span><span>드는 비용 · ' + U.esc(g.cost) + '</span></span>' +
+      '</summary>';
     html += '<ol class="guide-steps">';
     g.steps.forEach(function (s, i) {
       html += '<li><span class="gn">' + (i + 1) + '</span><div class="gb"><b>' + U.esc(s.t) + '</b><p>' + s.d + '</p></div></li>';
@@ -244,6 +341,7 @@
       });
       html += '</dl></details>';
     }
+    html += '</details>';
     box.innerHTML = html;
   }
 
@@ -318,18 +416,18 @@
   function fitPaper() {
     var paper = $('#paper'), wrap = $('.paper-wrap'), stage = $('#stage');
     if (!paper || !stage) return;
-    if (window.innerWidth <= 760 && !zoomed) {
-      var avail = stage.clientWidth - 16;
-      if (avail <= 40) return;           // 숨겨진 패널(작성 탭)에서는 계산하지 않는다
-      var pw = 210 * 3.7795;             // mm -> px (96dpi)
-      var sc2 = Math.min(1, avail / pw);
-      paper.style.transformOrigin = 'top left';
-      paper.style.transform = 'scale(' + sc2 + ')';
-      wrap.style.height = (paper.offsetHeight * sc2) + 'px';
-    } else {
-      paper.style.transformOrigin = 'top left';
+    var pw = 210 * 3.7795;                       // A4 폭(px, 96dpi)
+    var avail = wrap.clientWidth;                // 미리보기 영역의 실제 폭
+    if (zoomed || avail <= 80) {
+      // 크게 보기·인쇄 직전·숨은 패널: 원래 크기 그대로
+      paper.style.transformOrigin = 'top center';
       paper.style.transform = 'none';
       wrap.style.height = '';
+    } else {
+      var sc = Math.min(1, avail / pw);           // 좌우로 넘칠 때만 비율을 줄인다(넓으면 100%)
+      paper.style.transformOrigin = 'top center';
+      paper.style.transform = sc < 1 ? 'scale(' + sc + ')' : 'none';
+      wrap.style.height = sc < 1 ? Math.ceil(paper.offsetHeight * sc) + 'px' : '';
     }
     wrap.classList.toggle('zoomed', zoomed);
   }
@@ -421,7 +519,7 @@
   }
 
   /* -------------------------------------------------- 문서 선택 */
-  function selectDoc(id) {
+  function selectDoc(id, opts) {
     var doc = DOCS.filter(function (d) { return d.id === id; })[0] || DOCS[0];
     currentId = doc.id;
     if (!state[doc.id]) state[doc.id] = defaultsFor(doc);
@@ -432,16 +530,18 @@
     updateHints(doc);
     setPageMargins(doc.id === 'notice' || doc.id === 'privacy' ? 20 : 18, doc.id === 'notice' ? 40 : 22);
     renderPreview();
-    if (history.replaceState) history.replaceState(null, '', '#' + doc.id);
-    else location.hash = doc.id;
+    applyMeta(doc, opts && opts.keepRootCanonical);
+    if (opts && opts.updateUrl !== false && history.replaceState) history.replaceState(null, '', slugPath(doc.id));
+    else if (opts && opts.updateUrl !== false && !history.replaceState) location.hash = doc.id;
   }
 
   /* -------------------------------------------------- 초기화 */
   function init() {
     renderRail();
 
-    var hash = (location.hash || '').replace('#', '');
-    var startId = DOCS.some(function (d) { return d.id === hash; }) ? hash : DOCS[0].id;
+    var route = resolveRoute();
+    var startId = route.id;
+    var atRoot = (location.pathname || '/').replace(/^\/+|\/+$/g, '') === '' || /^index\.html$/.test((location.pathname || '').split('/').pop());
 
     $('#btnPrint').addEventListener('click', printDoc);
     $('#btnPrint2').addEventListener('click', printDoc);
@@ -479,12 +579,25 @@
       });
     });
 
-    selectDoc(startId);
-
-    if (!SESSION_SEEN_NOTICE) {
-      SESSION_SEEN_NOTICE = true;
-      setTimeout(function () { $('#modal').classList.add('show'); }, 350);
+    // 초보자 안내는 스스로 열지 않는다 — 한 줄 띠만 띄우고, 누를 때만 펼친다
+    var bar = $('#quickbar');
+    if (bar) {
+      bar.hidden = false;
+      $('#qbClose').addEventListener('click', function () { bar.hidden = true; });
+      $('#qbMore').addEventListener('click', function () { $('#modal').classList.add('show'); });
     }
+
+    // 인쇄 직전에는 종이를 원래 크기로 돌려놓는다(화면 축소·확대 상태와 무관하게 A4 그대로)
+    window.addEventListener('beforeprint', function () {
+      var paper = $('#paper'), wrap = $('.paper-wrap');
+      if (paper) paper.style.transform = 'none';
+      if (wrap) { wrap.style.height = ''; }
+    });
+    window.addEventListener('afterprint', fitPaper);
+
+    // ?doc= · #hash로 들어온 경우 주소를 서식별 정적 주소(/slug/)로 정리해 공유·검색에 쓰게 한다
+    var linkedEntry = !route.clean && !!(idFromToken(new URLSearchParams(location.search).get('doc')) || idFromToken(location.hash));
+    selectDoc(startId, { updateUrl: linkedEntry, keepRootCanonical: atRoot && !linkedEntry });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
