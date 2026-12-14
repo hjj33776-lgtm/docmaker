@@ -347,12 +347,19 @@ button { font-family: inherit; cursor: pointer; }
     box-shadow: none !important; border-radius: 0; transform: none !important;
     font-size: 10.5pt;
   }
+  .print-foot {
+    display: block !important; position: fixed; left: 0; right: 0; bottom: 0;
+    text-align: center; font-size: 7pt; color: #777; line-height: 1.3; margin: 0;
+  }
   .paper h2.sec { break-after: avoid; }
   .paper table, .paper .sign, .paper .attach, .paper .sign2 { break-inside: avoid; }
   .paper .sig-keep { break-inside: avoid; }
 }
 
 /* ---------------- 단계별 안내(가이드) ---------------- */
+/* 인쇄본 하단 여백에만 남는 면책 한 줄(본문 흐름을 밀지 않게 fixed) */
+.print-foot { display: none; }
+
 /* 초보자 가이드 — 기본은 접힌 상태(화면을 가리지 않음), 누르면 펼침 */
 .guide { margin: 18px 0 0; border: 1px solid #c7d7fe; border-radius: 12px; background: #fbfcff; overflow: hidden; }
 .guide-head { padding: 11px 14px; background: linear-gradient(180deg, #eef3ff, #f8faff); cursor: pointer; list-style: none; display: block; }
