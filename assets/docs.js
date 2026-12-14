@@ -202,7 +202,7 @@
     name: '지급명령 신청서',
     tag: '법원 절차',
     one: '내용증명을 무시당했을 때, 변호사 없이 법원에서 지급명령을 받아내는 신청서',
-    desc: '소송보다 간단하고 비용이 1/10인 독촉절차(민사소송법 제462조 이하) 신청서입니다. 상대가 2주 안에 이의신청을 하지 않으면 판결과 같은 집행력이 생깁니다.',
+    desc: '소송보다 간단하고 서면 인지액이 1심의 1/10인 독촉절차(민사소송법 제462조 이하) 신청서입니다. 송달료는 별도입니다. 상대가 2주 안에 이의신청을 하지 않으면 판결과 같은 집행력이 생깁니다.',
     fields: [
       { key: 'court', label: '접수할 법원', type: 'text', group: '법원', required: true, ph: '서울중앙지방법원', help: '원칙적으로 채무자 주소지 관할 지방법원 또는 시·군법원입니다. 주소지 구청 기준으로 확인하세요.' },
       { key: 'creditorName', label: '채권자(나) 성명', type: 'text', group: '당사자', required: true, ph: '홍길동', width: 'half' },
@@ -210,13 +210,13 @@
       { key: 'creditorAddr', label: '채권자 주소', type: 'text', group: '당사자', required: true, ph: '서울특별시 ○○구 ○○로 1, 101동 1001호' },
       { key: 'creditorTel', label: '채권자 연락처', type: 'text', group: '당사자', ph: '010-0000-0000', width: 'half' },
       { key: 'debtorName', label: '채무자(상대) 성명·상호', type: 'text', group: '당사자', required: true, ph: '김○○ / ○○상사', width: 'half' },
-      { key: 'debtorRrn', label: '채무자 주민등록번호 (선택)', type: 'text', group: '당사자', ph: '비워 두고 인쇄 후 자필 권장', width: 'half' },
+      { key: 'debtorRrn', label: '채무자 주민등록번호 (선택)', type: 'text', group: '당사자', ph: '비워 두고 인쇄 후 자필 권장', width: 'half', help: '개인정보 보호를 위해 비워 두고 인쇄 후 자필로 적는 것을 권장합니다. 상대의 번호를 모르면 비워 두세요.' },
       { key: 'debtorAddr', label: '채무자 주소', type: 'text', group: '당사자', required: true, ph: '부산광역시 ○○구 ○○로 22, 3층' },
       { key: 'debtorTel', label: '채무자 연락처 (선택)', type: 'text', group: '당사자', ph: '010-0000-0000', width: 'half' },
       { key: 'principal', label: '청구 금액(원금)', type: 'amount', group: '청구 내용', required: true, ph: '3,000,000', help: '이자·지연손해금은 소가에 넣지 않고 원금만으로 인지액을 계산합니다.' },
       { key: 'dueDate', label: '지급 기한(변제기)', type: 'date', group: '청구 내용' },
       { key: 'interestFrom', label: '지연손해금 기산일 (선택)', type: 'date', group: '청구 내용', help: '지연손해금을 함께 청구할 때만 입력하세요. 보통 변제기 다음 날 또는 내용증명 도달 다음 날로 잡습니다.' },
-      { key: 'interestRate', label: '지연손해금 이율(연 %, 선택)', type: 'text', group: '청구 내용', ph: '예: 12 (비워 두면 원금만 청구)', help: '약정이율 또는 법정이율(예: 소송촉진특례법 연 12%)을 직접 판단해 입력하세요.' },
+      { key: 'interestRate', label: '지연손해금 이율(연 %, 선택)', type: 'text', group: '청구 내용', ph: '예: 12 (비워 두면 원금만 청구)', help: '약정이율 또는 법정이율을 직접 판단해 입력하세요. 소송촉진특례법의 연 12%는 소장(지급명령)이 송달된 다음 날부터 적용되므로, 그 전 기간에는 약정이율이나 민법 법정이율(연 5%)을 따로 적는 편이 정확합니다.' },
       { key: 'reason', label: '청구 원인', type: 'textarea', group: '청구 내용', required: true, ph: '예: 2026년 10월 5일 피신청인과 도배 공사 계약을 체결하고 공사를 완료하였으나, 잔금 3,000,000원을 지급하지 않아 2026년 12월 2일 내용증명을 발송하였고, 현재까지 지급받지 못하였습니다.' },
       { key: 'attachments', label: '첨부 서류', type: 'textarea', group: '마무리', ph: '1. 계약서 사본 1부\n2. 내용증명 사본 1부\n3. 통장 거래내역 1부' },
       { key: 'issueDate', label: '작성일', type: 'date', group: '마무리', required: true }
@@ -240,7 +240,7 @@
       return out;
     },
     checklist: [
-      '인지액은 원금 기준 1심 인지액의 1/10입니다. 전자소송(ecfs.scourt.go.kr)으로 내면 10분의 9로 줄어듭니다.',
+      '인지액은 원금 기준 1심 인지액의 1/10이고, 송달료(당사자 수 × 6회분)는 따로 냅니다. 전자소송(ecfs.scourt.go.kr)으로 내면 인지액이 10분의 9로 줄어듭니다.',
       '송달료는 1회분 × 당사자 수 × 6회분을 미리 냅니다. 1회분 금액은 법원 안내 화면에서 확인하세요.',
       '신청서 2부(또는 전자문서)와 인지액 영수필확인서, 송달료 납부서, 증빙 사본을 함께 냅니다.',
       '법원이 지급명령 정본을 채무자에게 송달하면, 채무자는 2주 안에 이의신청을 할 수 있습니다. 이의가 없으면 확정되고 강제집행이 가능합니다.',
@@ -249,7 +249,7 @@
     notes: [
       { t: '관할', d: '민사소송법 제464조에 따라 채무자의 보통재판적 소재지(주소지)를 관할하는 지방법원 또는 시·군법원이 원칙입니다. 접수 전 법원 전자민원센터의 "지급명령 절차안내"에서 관할과 비용을 한 번 더 확인하세요.' },
       { t: '인지액 계산', d: '민사소송 등 인지법 제2조·제7조 제2항: 1심 인지액(소가 1천만원 미만 0.5%, 1천만~1억 0.45%+5,000원, 1억~10억 0.4%+55,000원)의 10분의 1. 1,000원 미만은 1,000원, 100원 미만은 절사.' },
-      { t: '이율', d: '소송촉진 등에 관한 특례법상 법정이율은 2019년 6월 1일부터 연 12%입니다.' }
+      { t: '이율', d: '소송촉진 등에 관한 특례법상 법정이율은 2019년 6월 1일부터 연 12%이며, 이 이율은 소장(지급명령 신청서)이 송달된 다음 날부터 적용됩니다.' }
     ],
     build: function (s) {
       var p = parseAmount(s.principal);
@@ -278,7 +278,15 @@
         { kind: 'p', text: v(s.reason) || dash('청구 원인을 적어 주세요') }
       ];
       if (v(s.dueDate)) {
-        blocks.push({ kind: 'p', text: '위 금액의 지급 기한은 ' + fmtDate(s.dueDate) + '이었으나, 채무자는 현재까지 이를 지급하지 않고 있습니다.' });
+        // 변제기가 아직 오지 않았는데 '지급하지 않았다'고 쓰면 사실과 달라진다
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var due = new Date(s.dueDate + 'T00:00:00');
+        blocks.push({
+          kind: 'p',
+          text: due < today
+            ? '위 금액의 지급 기한은 ' + fmtDate(s.dueDate) + '이었으나, 채무자는 현재까지 이를 지급하지 않고 있습니다.'
+            : '위 금액의 지급 기한은 ' + fmtDate(s.dueDate) + '입니다.'
+        });
       }
       blocks.push({ kind: 'sp' });
       blocks.push({ kind: 'h', text: '첨 부 서 류' });
