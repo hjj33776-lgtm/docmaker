@@ -1,0 +1,13 @@
+{
+  "name": "1분 서식 자판기 — 내용증명·지급명령·계약서",
+  "short_name": "서식자판기",
+  "description": "내용증명, 지급명령, 용역계약서, 차용증 1분 완성 및 A4 PDF 즉시 인쇄",
+  "start_url": "/?pwa=1",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
