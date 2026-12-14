@@ -23,7 +23,7 @@
       if (f.default != null) s[f.key] = f.default;
       if (f.type === 'select' && f.options && f.options.length && s[f.key] == null) s[f.key] = f.options[0].v;
       if (f.type === 'date') {
-        if (f.key === 'issueDate' || f.key === 'loanDate' || f.key === 'periodStart' || f.key === 'interestFrom' || f.key === 'employmentStart') s[f.key] = U.todayISO();
+        if (f.key === 'issueDate' || f.key === 'loanDate' || f.key === 'periodStart' || f.key === 'employmentStart') s[f.key] = U.todayISO();
         else if (f.key === 'dueDate') s[f.key] = isoPlus(14);
         else if (f.key === 'repayDate') s[f.key] = isoPlus(180);
         else if (f.key === 'periodEnd') s[f.key] = isoPlus(30);
@@ -52,8 +52,8 @@
     payment_order: {
       court: '서울동부지방법원', creditorName: '홍길동', creditorRrn: '', creditorAddr: '서울특별시 마포구 월드컵로 12, 101동 1001호', creditorTel: '010-0000-0000',
       debtorName: '김철수 (○○인테리어)', debtorRrn: '', debtorAddr: '경기도 고양시 일산동구 중앙로 22, 2층', debtorTel: '',
-      principal: '3000000', dueDate: isoPlus(-14), interestFrom: isoPlus(-13),
-      reason: '피신청인과 2026년 10월 28일 도배·장판 공사 계약을 체결하고 2026년 11월 20일 공사를 완료하였으나, 잔금 3,000,000원을 지급하지 않았습니다. 2026년 12월 2일 내용증명을 발송하였고, 현재까지 지급받지 못하였습니다.',
+      principal: '3000000', dueDate: isoPlus(-14), interestFrom: isoPlus(-13), interestRate: '12',
+      reason: '채무자와 2026년 10월 28일 도배·장판 공사 계약을 체결하고 2026년 11월 20일 공사를 완료하였으나, 잔금 3,000,000원을 지급하지 않았습니다. 2026년 12월 2일 내용증명을 발송하였고, 현재까지 지급받지 못하였습니다.',
       attachments: '1. 공사계약서 사본 1부\n2. 내용증명 사본 1부\n3. 통장 거래내역 1부'
     },
     service_contract: {

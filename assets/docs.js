@@ -117,14 +117,14 @@
         body.push({ kind: 'p', text: '귀하는 ' + due + '까지 본인에게 ' + (amt ? amountKor(amt) : dash('청구 금액')) + '을 지급하여 주시기 바랍니다.' });
         if (v(s.accountInfo)) body.push({ kind: 'p', text: '입금 계좌: ' + v(s.accountInfo) });
         body.push(H('이행하지 않을 경우'));
-        body.push({ kind: 'p', text: '위 기한까지 지급하지 않을 경우, 본인은 민사소송법상 독촉절차에 따라 지급명령을 신청하고, 필요한 경우 가압류 등 보전처분과 강제집행 절차를 진행할 수 있습니다. 이 경우 위 금액에 대하여 지급일까지 연 12%의 비율로 계산한 지연손해금(소송촉진 등에 관한 특례법상 법정이율)과 절차 비용을 함께 청구할 예정임을 알려드립니다.' });
+        body.push({ kind: 'p', text: '위 기한까지 지급하지 않을 경우, 본인은 민사소송법상 독촉절차에 따라 지급명령을 신청하고, 필요한 경우 가압류 등 보전처분과 강제집행 절차를 진행할 수 있습니다. 이 경우 위 금액에 대하여 약정이율 또는 법정이율에 따른 지연손해금과 절차 비용을 함께 청구할 예정임을 알려드립니다.' });
       } else if (t === 'refund') {
         body.push(H('계약 해제 및 환불 요구'));
         body.push({ kind: 'p', text: '본인은 위 거래에 대한 계약을 해제하며, 귀하는 ' + due + '까지 본인에게 ' + (amt ? amountKor(amt) : dash('환불 금액')) + '을 반환하여 주시기 바랍니다.' });
         body.push({ kind: 'p', text: '본인은 위 금액을 지급받은 날 또는 귀하의 요청이 있는 날부터 3일 이내에 수령한 물품을 귀하에게 반환할 준비가 되어 있습니다. 반환 비용은 귀하가 부담하여 주시기 바랍니다.' });
         if (v(s.accountInfo)) body.push({ kind: 'p', text: '환불 계좌: ' + v(s.accountInfo) });
         body.push(H('이행하지 않을 경우'));
-        body.push({ kind: 'p', text: '위 기한까지 환불하지 않을 경우, 본인은 민법 제544조(이행지체로 인한 계약 해제)·제548조(원상회복) 및 전자상거래 등에서의 소비자보호에 관한 법률 제17조(청약철회)에 따른 권리를 행사하여 지급명령 신청, 소비자분쟁조정 신청, 형사 고소 등 필요한 절차를 진행할 수 있습니다. 이에 드는 비용과 지연손해금도 함께 청구할 예정임을 알려드립니다.' });
+        body.push({ kind: 'p', text: '위 기한까지 환불하지 않을 경우, 본인은 민법 제544조(이행지체로 인한 계약 해제)·제548조(원상회복) 및 전자상거래 등에서의 소비자보호에 관한 법률 제17조(청약철회)에 따른 권리를 행사하여 지급명령 신청, 소비자분쟁조정 신청 등 필요한 민사·행정 절차를 진행할 수 있습니다. 이에 드는 비용과 지연손해금도 함께 청구할 예정임을 알려드립니다.' });
       } else if (t === 'deposit') {
         body.push(H('목적물 인도'));
         body.push({ kind: 'p', text: '본인은 임대차 목적물을 원상태로 복구하여 ' + due + '까지 귀하에게 인도할 예정이며, 인도와 동시에 보증금 반환을 요구합니다.' });
@@ -206,16 +206,17 @@
     fields: [
       { key: 'court', label: '접수할 법원', type: 'text', group: '법원', required: true, ph: '서울중앙지방법원', help: '원칙적으로 채무자 주소지 관할 지방법원 또는 시·군법원입니다. 주소지 구청 기준으로 확인하세요.' },
       { key: 'creditorName', label: '채권자(나) 성명', type: 'text', group: '당사자', required: true, ph: '홍길동', width: 'half' },
-      { key: 'creditorRrn', label: '채권자 주민등록번호 (선택)', type: 'text', group: '당사자', ph: '000000-0000000', width: 'half', help: '법원 제출용으로 필요한 경우가 있습니다. 입력값은 이 브라우저 밖으로 나가지 않습니다.' },
+      { key: 'creditorRrn', label: '채권자 주민등록번호 (선택)', type: 'text', group: '당사자', ph: '비워 두고 인쇄 후 자필 권장', width: 'half', help: '개인정보 보호를 위해 비워 두고 인쇄 후 자필로 적는 것을 권장합니다. 입력값은 브라우저 밖으로 나가지 않습니다.' },
       { key: 'creditorAddr', label: '채권자 주소', type: 'text', group: '당사자', required: true, ph: '서울특별시 ○○구 ○○로 1, 101동 1001호' },
       { key: 'creditorTel', label: '채권자 연락처', type: 'text', group: '당사자', ph: '010-0000-0000', width: 'half' },
       { key: 'debtorName', label: '채무자(상대) 성명·상호', type: 'text', group: '당사자', required: true, ph: '김○○ / ○○상사', width: 'half' },
-      { key: 'debtorRrn', label: '채무자 주민등록번호 (선택)', type: 'text', group: '당사자', ph: '000000-0000000', width: 'half' },
+      { key: 'debtorRrn', label: '채무자 주민등록번호 (선택)', type: 'text', group: '당사자', ph: '비워 두고 인쇄 후 자필 권장', width: 'half' },
       { key: 'debtorAddr', label: '채무자 주소', type: 'text', group: '당사자', required: true, ph: '부산광역시 ○○구 ○○로 22, 3층' },
       { key: 'debtorTel', label: '채무자 연락처 (선택)', type: 'text', group: '당사자', ph: '010-0000-0000', width: 'half' },
       { key: 'principal', label: '청구 금액(원금)', type: 'amount', group: '청구 내용', required: true, ph: '3,000,000', help: '이자·지연손해금은 소가에 넣지 않고 원금만으로 인지액을 계산합니다.' },
       { key: 'dueDate', label: '지급 기한(변제기)', type: 'date', group: '청구 내용' },
-      { key: 'interestFrom', label: '지연손해금 기산일', type: 'date', group: '청구 내용', help: '보통 변제기 다음 날 또는 내용증명 도달 다음 날로 잡습니다.' },
+      { key: 'interestFrom', label: '지연손해금 기산일 (선택)', type: 'date', group: '청구 내용', help: '지연손해금을 함께 청구할 때만 입력하세요. 보통 변제기 다음 날 또는 내용증명 도달 다음 날로 잡습니다.' },
+      { key: 'interestRate', label: '지연손해금 이율(연 %, 선택)', type: 'text', group: '청구 내용', ph: '예: 12 (비워 두면 원금만 청구)', help: '약정이율 또는 법정이율(예: 소송촉진특례법 연 12%)을 직접 판단해 입력하세요.' },
       { key: 'reason', label: '청구 원인', type: 'textarea', group: '청구 내용', required: true, ph: '예: 2026년 10월 5일 피신청인과 도배 공사 계약을 체결하고 공사를 완료하였으나, 잔금 3,000,000원을 지급하지 않아 2026년 12월 2일 내용증명을 발송하였고, 현재까지 지급받지 못하였습니다.' },
       { key: 'attachments', label: '첨부 서류', type: 'textarea', group: '마무리', ph: '1. 계약서 사본 1부\n2. 내용증명 사본 1부\n3. 통장 거래내역 1부' },
       { key: 'issueDate', label: '작성일', type: 'date', group: '마무리', required: true }
@@ -230,9 +231,10 @@
         out.push(['전자소송 접수 시', won(Math.max(1000, Math.floor((po * 0.9) / 100) * 100))]);
         out.push(['송달료(예납)', '1회분 × 당사자 2명 × 6회분 — 법원 창구·전자소송 화면에서 확인']);
       }
-      if (p > 0 && v(s.interestFrom)) {
-        var it = U.interest(p, 12, s.interestFrom, U.todayISO());
-        if (it.days > 0) out.push(['오늘까지 지연손해금(연 12%)', won(it.amount) + ' · ' + it.days + '일']);
+      var ir = parseFloat(String(s.interestRate || '').replace(/[^0-9.]/g, ''));
+      if (p > 0 && v(s.interestFrom) && ir > 0) {
+        var it = U.interest(p, ir, s.interestFrom, U.todayISO());
+        if (it.days > 0) out.push(['오늘까지 지연손해금(연 ' + ir + '%)', won(it.amount) + ' · ' + it.days + '일']);
       }
       out.push(['소가 기준', '원금 ' + (p ? won(p) : '—')]);
       return out;
@@ -257,13 +259,17 @@
       var creditor = val(s.creditorName, '성명') + (v(s.creditorRrn) ? ' (' + v(s.creditorRrn) + ')' : '') + (v(s.creditorAddr) ? '<br>' + addr(s.creditorAddr) : '') + (v(s.creditorTel) ? '<br>연락처: ' + v(s.creditorTel) : '');
       var debtor = val(s.debtorName, '성명·상호') + (v(s.debtorRrn) ? ' (' + v(s.debtorRrn) + ')' : '') + (v(s.debtorAddr) ? '<br>' + addr(s.debtorAddr) : '') + (v(s.debtorTel) ? '<br>연락처: ' + v(s.debtorTel) : '');
 
+      var ir = parseFloat(String(s.interestRate || '').replace(/[^0-9.]/g, ''));
+      var claimLine = (v(s.interestFrom) && ir > 0)
+        ? ('채무자는 채권자에게 ' + (p ? amountKor(p) : dash('청구 금액')) + ' 및 이에 대하여 ' + from + '부터 다 갚는 날까지 연 ' + ir + '%의 비율로 계산한 돈을 지급하라.')
+        : ('채무자는 채권자에게 ' + (p ? amountKor(p) : dash('청구 금액')) + '을 지급하라.');
       var blocks = [
         { kind: 'doctitle', text: '지 급 명 령 신 청 서' },
         { kind: 'kv', rows: [['채권자', creditor], ['채무자', debtor]] },
         { kind: 'sp' },
         { kind: 'h', text: '청 구 취 지' },
         { kind: 'ol', items: [
-          '채무자는 채권자에게 ' + (p ? amountKor(p) : dash('청구 금액')) + ' 및 이에 대하여 ' + from + '부터 다 갚는 날까지 연 12%의 비율로 계산한 돈을 지급하라.',
+          claimLine,
           '독촉절차 비용은 채무자가 부담한다.'
         ] },
         { kind: 'p', text: '라는 결정을 구합니다.' },
@@ -346,7 +352,7 @@
     },
     checklist: [
       '양측이 같은 파일을 보관하도록 PDF로 만들어 이메일·카톡으로 주고받고, "확인했습니다" 답을 남기세요.',
-      '도장이 없어도 서명·날인 사진이나 전자서명으로 효력이 인정됩니다. 다만 나중에 다툼이 없도록 서명본을 남기세요.',
+      '도장이 없어도 서명·날인이나 본인 확인·진정성립이 입증되는 전자서명 등으로 효력이 다뤄질 수 있습니다. 다만 분쟁 예방을 위해 자필 서명본 또는 날짜·신원이 남는 형태로 보관하세요.',
       '대금은 계약서에 적힌 계좌로만 받고, 입금 내역을 남기세요.',
       '상대가 법인이라면 사업자등록증과 대표자명을 확인하고, 가능하면 법인 인감도장을 받으세요.',
       '산출물이 여러 개라면 납품 목록을 별지로 붙이고 수령 확인을 문자로 받아 두세요.'
@@ -611,7 +617,7 @@
       }
       blocks.push({ kind: 'p', text: '귀하는 ' + (v(s.dueDate) ? fmtDate(s.dueDate) : dash('기한')) + '까지 본인에게 위 미지급 임금 ' + (amt ? won(amt) : '') + ' 및 이에 대한 지연이자를 지급하여 주시기 바랍니다.' });
       blocks.push(W('이행하지 않을 경우'));
-      blocks.push({ kind: 'p', text: '위 기한까지 지급하지 않을 경우, 본인은 고용노동부에 임금체불 진정을 제기하고, 노동위원회 구제신청 및 민사상 지급명령·소송 등 가능한 모든 법적 절차를 진행할 것입니다.' });
+      blocks.push({ kind: 'p', text: '위 기한까지 지급하지 않을 경우, 본인은 고용노동청에 임금체불 진정을 제기하고, 민사상 지급명령·소송 등 가능한 모든 법적 절차를 진행할 것입니다.' });
       blocks.push({ kind: 'p', text: '위와 같이 요구합니다.' });
       blocks.push({ kind: 'sp' });
       blocks.push({ kind: 'sign', date: fmtDate(s.issueDate) || '', role: '요구인', name: s.workerName || '＿＿＿＿＿' });
