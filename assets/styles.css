@@ -401,8 +401,8 @@ a{color:var(--accent)}
 /* 상단 바: 블루 네온 헤어라인 */
 .topbar{border-bottom-color:rgba(var(--neon-rgb),.18)}
 .topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(var(--neon-rgb),.6),transparent);
-  box-shadow:0 0 14px rgba(var(--neon-rgb),.55);pointer-events:none}
+  background:linear-gradient(90deg,transparent,rgba(var(--neon-rgb),.75),transparent);
+  box-shadow:0 0 18px rgba(var(--neon-rgb),.85);pointer-events:none}
 .brand-mark{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 20px -12px rgba(0,0,0,.9),
   0 0 0 1px rgba(var(--neon-rgb),.30),0 0 20px -6px rgba(var(--neon-rgb),.8)}
 
@@ -419,9 +419,15 @@ a{color:var(--accent)}
   linear-gradient(180deg,#E9EDF4,#F1F4F9 40%,#EAEEF5)}
 @media screen{
   .paper{box-shadow:0 1px 2px rgba(12,21,38,.08),0 1px 0 rgba(12,21,38,.04),
-    0 36px 70px -40px rgba(12,21,38,.55),0 0 0 1px rgba(var(--neon-rgb),.22),
-    0 0 96px -30px rgba(var(--neon-rgb),1)}
-  .stage-bar{border-bottom-color:rgba(var(--neon-rgb),.16)}
+    0 36px 70px -40px rgba(12,21,38,.55),0 0 0 1px rgba(var(--neon-rgb),.28),
+    0 0 110px -30px rgba(var(--neon-rgb),1)}
+  .stage-bar{border-bottom-color:rgba(var(--neon-rgb),.20)}
+  .paper-wrap{position:relative}
+  .paper-wrap::before{content:"";position:absolute;left:50%;top:-2%;width:min(720px,88%);height:120%;
+    transform:translateX(-50%);pointer-events:none;z-index:0;
+    background:radial-gradient(closest-side,rgba(var(--neon-rgb),.30),rgba(var(--neon-rgb),0) 74%);
+    filter:blur(26px);animation:neonBreathe 12s ease-in-out infinite}
+  .paper{position:relative;z-index:1}
   .a4-badge{border-color:rgba(var(--neon-rgb),.28);
     box-shadow:0 0 14px -8px rgba(var(--neon-rgb),.9)}
 }
@@ -436,4 +442,5 @@ a{color:var(--accent)}
 
 @media (prefers-reduced-motion:reduce){
   .btn-primary{transition:none}
+  .paper-wrap::before{animation:none}
 }
