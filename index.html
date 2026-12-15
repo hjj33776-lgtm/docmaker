@@ -39,10 +39,10 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#notice" aria-label="1분 서식 자판기">
-      <svg class="brand-mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true" focusable="false">
-        <defs><linearGradient id="fmMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B62F0"/><stop offset="1" stop-color="#123A9E"/></linearGradient></defs>
+      <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="fmMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B62F0"/><stop offset="1" stop-color="#0E2A78"/></linearGradient></defs>
         <rect width="40" height="40" rx="11" fill="url(#fmMark)"/>
-        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="1.2"/>
+        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>
         <path d="M11 8.6h11.4l6 6v16.8H11z" fill="none" stroke="#EAF1FF" stroke-width="2.1" stroke-linejoin="round"/>
         <path d="M22.2 8.8v6h6" fill="none" stroke="#EAF1FF" stroke-width="2.1" stroke-linejoin="round"/>
         <path d="M15.4 21.4h9.2M15.4 25.4h6" fill="none" stroke="#EAF1FF" stroke-width="2.1" stroke-linecap="round"/>
@@ -61,6 +61,17 @@
     <button class="btn btn-primary no-print" id="btnPrint" type="button">인쇄 · PDF 저장</button>
   </div>
 </header>
+
+<div class="ctxbar no-print">
+  <div class="ctxbar-in">
+    <span class="ctx-title">돈 안 갚는 거래처, 환불 거부, 보증금 미반환 — 표준 서식으로 1분 만에</span>
+    <span class="ctx-pills">
+      <span><i class="ctx-dot"></i>6종 서식</span>
+      <span>인지액·지연손해금 <b>자동 계산</b></span>
+      <span>입력값 <b>브라우저 밖으로 안 나감</b></span>
+    </span>
+  </div>
+</div>
 
 <!-- 초보자 안내: 기본은 한 줄 요약만, 필요할 때만 펼친다 -->
 <div class="quickbar no-print" id="quickbar" hidden>
@@ -85,6 +96,7 @@
 
   <section class="panel" aria-label="입력">
     <div class="panel-head">
+      <p class="panel-kicker">문서 작성</p>
       <h1 id="docTitle">내용증명</h1>
       <p id="docDesc"></p>
     </div>
@@ -119,15 +131,18 @@
   </section>
 
   <section class="stage" id="stage" aria-label="미리보기">
-    <div class="stage-head no-print">
+    <div class="stage-bar no-print">
       <h2>미리보기</h2>
-      <span class="hint">A4 · 실제 인쇄 결과와 같습니다</span>
+      <span class="a4-badge">A4</span>
+      <span class="hint">실제 인쇄 결과와 같습니다</span>
       <span class="stage-tools"><button class="btn btn-sm" id="btnZoom" type="button">크게 보기</button></span>
     </div>
-    <div class="paper-wrap">
-      <article class="paper" id="paper" aria-live="polite"></article>
+    <div class="stage-in">
+      <div class="paper-wrap">
+        <article class="paper" id="paper" aria-live="polite"></article>
+      </div>
+      <p class="print-foot">1분 서식 자판기(forms.pickteller.com)로 작성한 문서 · 법률 자문·대리 아님 · 접수 전 관할·비용 확인</p>
     </div>
-    <p class="print-foot">1분 서식 자판기(forms.pickteller.com)로 작성한 문서 · 법률 자문·대리 아님 · 접수 전 관할·비용 확인</p>
   </section>
 
   <footer class="footer-note no-print">

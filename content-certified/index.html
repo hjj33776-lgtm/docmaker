@@ -113,6 +113,7 @@
 
   <section class="panel" aria-label="입력">
     <div class="panel-head">
+      <p class="panel-kicker">문서 작성</p>
       <h1 id="docTitle">내용증명</h1>
       <p id="docDesc"></p>
     </div>
@@ -147,15 +148,18 @@
   </section>
 
   <section class="stage" id="stage" aria-label="미리보기">
-    <div class="stage-head no-print">
+    <div class="stage-bar no-print">
       <h2>미리보기</h2>
-      <span class="hint">A4 · 실제 인쇄 결과와 같습니다</span>
+      <span class="a4-badge">A4</span>
+      <span class="hint">실제 인쇄 결과와 같습니다</span>
       <span class="stage-tools"><button class="btn btn-sm" id="btnZoom" type="button">크게 보기</button></span>
     </div>
-    <div class="paper-wrap">
-      <article class="paper" id="paper" aria-live="polite"></article>
+    <div class="stage-in">
+      <div class="paper-wrap">
+        <article class="paper" id="paper" aria-live="polite"></article>
+      </div>
+      <p class="print-foot">1분 서식 자판기(forms.pickteller.com)로 작성한 문서 · 법률 자문·대리 아님 · 접수 전 관할·비용 확인</p>
     </div>
-    <p class="print-foot">1분 서식 자판기(forms.pickteller.com)로 작성한 문서 · 법률 자문·대리 아님 · 접수 전 관할·비용 확인</p>
   </section>
 
   <footer class="footer-note no-print">
