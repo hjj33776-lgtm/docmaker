@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="1분 서식 자판기">
+  <defs>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B62F0"/><stop offset="1" stop-color="#123A9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#fg)"/>
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.2"/>
+  <path d="M11 8.6h11.4l6 6v16.8H11z" fill="none" stroke="#EAF1FF" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M22.2 8.8v6h6" fill="none" stroke="#EAF1FF" stroke-width="2.1" stroke-linejoin="round"/>
+  <path d="M15.4 21.4h9.2M15.4 25.4h6" fill="none" stroke="#EAF1FF" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

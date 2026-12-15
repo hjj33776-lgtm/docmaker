@@ -390,3 +390,161 @@ button { font-family: inherit; cursor: pointer; }
 .glossary dl { margin: 8px 0 0; }
 .glossary dt { font-size: 12.3px; font-weight: 700; color: var(--accent-2); margin-top: 8px; }
 .glossary dd { margin: 2px 0 0; font-size: 12.1px; line-height: 1.65; color: var(--ink-2); }
+
+/* ════════════════════════════════════════════════════════════════════
+   Pickteller Labs — design system 2026  (1분 서식 자판기)
+   작업대(app) UI: 차분한 캔버스, 헤어라인, 문서에 시선이 가는 대비.
+   ════════════════════════════════════════════════════════════════════ */
+:root{
+  --ink:#0E1626;
+  --ink-2:#33415C;
+  --muted:#66748C;
+  --line:#E6E9EF;
+  --line-2:#D3D9E3;
+  --bg:#F2F4F8;
+  --card:#FFFFFF;
+  --accent:#2456E6;
+  --accent-2:#12307E;
+  --accent-weak:#EDF2FF;
+  --shadow-sm:0 1px 2px rgba(14,22,38,.05);
+  --shadow:0 1px 2px rgba(14,22,38,.05),0 14px 30px -20px rgba(14,22,38,.28);
+  --ui:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
+}
+body{background:var(--bg);-webkit-font-smoothing:antialiased;color:var(--ink)}
+
+/* header */
+.topbar{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid rgba(14,22,38,.08);box-shadow:inset 0 1px 0 #fff}
+.topbar-in{padding:11px 20px;gap:12px}
+.brand{gap:11px}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:none;box-shadow:0 3px 10px -4px rgba(18,48,126,.55);display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-name{font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+.brand-sub{font-size:11.3px;color:var(--muted);margin-top:1px;letter-spacing:-.01em}
+.badge-safe{font-size:11.3px;font-weight:700;color:#0B6B45;background:#EAF7F0;border:1px solid #C7E9D7;padding:6px 10px;border-radius:999px}
+.btn{border-radius:10px;font-size:13px;font-weight:700;border-color:var(--line-2);transition:transform .12s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease}
+.btn:hover{background:#fff;border-color:#B9C2D2;box-shadow:0 2px 8px -4px rgba(14,22,38,.28)}
+.btn-primary{background:linear-gradient(180deg,#2B62F0,#1B45C4);border-color:#1B45C4;box-shadow:0 1px 2px rgba(27,69,196,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-primary:hover{background:linear-gradient(180deg,#356DF8,#1A41B8);border-color:#1A41B8}
+.btn-ghost{color:var(--ink-2)}
+.btn-sm{padding:7px 11px;font-size:12.3px;border-radius:9px}
+
+/* quickbar */
+.quickbar{background:linear-gradient(180deg,#EDF2FF,#E8EFFF);border-bottom:1px solid #DCE6FF}
+.quickbar-in{padding:8px 20px;font-size:12.2px;color:#1B3A8F;gap:12px}
+.qb-steps b{background:linear-gradient(180deg,#2B62F0,#1B45C4);box-shadow:0 1px 2px rgba(27,69,196,.3)}
+.qb-more{border-color:#C3D4FF;color:#2456E6;font-weight:750}
+.qb-close{color:#7E96D6}
+
+/* app grid */
+.app{grid-template-columns:248px minmax(400px,476px) 1fr}
+
+/* rail */
+.rail{background:#FAFBFD;border-right:1px solid var(--line);padding:18px 12px 40px}
+.rail-title{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--muted);padding:0 10px 10px}
+.docbtn{border-radius:11px;padding:10px 11px;transition:background .16s ease,border-color .16s ease,transform .16s ease;position:relative}
+.docbtn .d-name{font-size:13px;font-weight:750;letter-spacing:-.01em;color:var(--ink-2)}
+.docbtn .d-one{font-size:11.3px;line-height:1.5;color:var(--muted)}
+.docbtn:hover{background:#F1F4FA}
+.docbtn[aria-current="true"]{background:#fff;border-color:rgba(36,86,230,.24);box-shadow:0 1px 2px rgba(14,22,38,.05),0 8px 18px -14px rgba(36,86,230,.5)}
+.docbtn[aria-current="true"]::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#2B62F0,#1B45C4)}
+.docbtn[aria-current="true"] .d-name{color:var(--accent-2)}
+.tag{font-size:9.8px;font-weight:800;letter-spacing:.02em;padding:2px 7px;background:#EEF1F6;color:var(--muted);border-radius:999px}
+
+/* panel */
+.panel{background:#fff;border-right:1px solid var(--line)}
+.panel-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(6px)}
+.panel-head h1{font-size:18px;font-weight:800;letter-spacing:-.035em}
+.panel-head p{font-size:12.6px;line-height:1.6;color:var(--muted);margin-top:7px}
+.form{padding:0 20px 28px}
+.group{margin-top:20px}
+.group > h2{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.field label{font-size:12.1px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.field input,.field textarea,.field select{border-color:var(--line-2);border-radius:10px;padding:10px 11px;font-size:13.2px;box-shadow:inset 0 1px 2px rgba(14,22,38,.03);transition:border-color .16s ease,box-shadow .16s ease}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(36,86,230,.12)}
+.field .help{font-size:11.3px;line-height:1.55;margin-top:6px}
+.field .req{color:#D93A3A}
+.hints{border-radius:12px;border-color:#CDDAFF;background:linear-gradient(180deg,#F2F6FF,#EDF2FF);padding:12px 13px}
+.hints h3{font-size:10.5px;letter-spacing:.1em}
+.steps h3{font-size:10.5px;letter-spacing:.1em;font-weight:800}
+.steps li{font-size:12.2px;line-height:1.6}
+.panel-actions{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px}
+
+/* stage / paper */
+.stage{background:
+  radial-gradient(60% 40% at 50% 0,rgba(36,86,230,.05),transparent 70%),
+  linear-gradient(180deg,#EFF2F7,#F4F6FA);
+  padding:20px 24px 60px}
+.stage-head{margin-bottom:14px}
+.stage-head h2{font-size:10.5px;letter-spacing:.12em;font-weight:800;color:var(--muted)}
+.stage-head .hint{font-size:11.3px;color:var(--muted)}
+.paper{border-radius:3px;box-shadow:0 1px 2px rgba(14,22,38,.06),0 1px 0 rgba(14,22,38,.04),0 30px 60px -34px rgba(14,22,38,.4);border:1px solid #E9EBF0}
+
+/* guide */
+.guide{border-color:#CFDCFF;border-radius:14px;background:#FBFCFE;box-shadow:var(--shadow-sm)}
+.guide-head{background:linear-gradient(180deg,#F1F5FF,#FBFCFE);padding:12px 15px}
+.guide-title{font-size:13.2px;font-weight:800;color:var(--accent-2)}
+.guide-steps li{padding:12px 15px}
+.guide-steps .gn{background:linear-gradient(180deg,#2B62F0,#1B45C4)}
+
+/* footer: Pickteller Labs family bar */
+.footer-note{position:relative;grid-column:1 / -1;display:block;padding:0;border-top:0;background:#0B1424;color:#B4C0D0;font-size:12.2px;line-height:1.7;overflow:hidden}
+.footer-note::before{content:"";position:absolute;inset:-40% 50% auto -20%;height:440px;background:radial-gradient(50% 60% at 30% 45%,rgba(43,98,240,.26),transparent 72%);pointer-events:none}
+.fn-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:22px 40px;flex-wrap:wrap;padding:44px 24px 24px;max-width:1680px;margin:0 auto;border-bottom:1px solid rgba(255,255,255,.1)}
+.labs{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.labs span{display:flex;flex-direction:column;line-height:1.4}
+.labs b{font-size:15px;font-weight:800;letter-spacing:-.01em;color:#fff}
+.labs i{font-style:normal;font-size:12.2px;color:#8494AB}
+.fn-legal{margin:0;max-width:44em;font-size:12.1px;color:#8B9AAE;text-align:right}
+.fn-legal b{color:#fff}
+.pf-family{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1680px;margin:0 auto;padding:24px}
+.pf-tool{display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:15px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#D4DCE8;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.pf-tool:hover{background:rgba(255,255,255,.085);border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.pf-ico{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.07);color:#D8E2F2;border:1px solid rgba(255,255,255,.09)}
+.pf-txt{display:flex;flex-direction:column;gap:3px;line-height:1.38;min-width:0}
+.pf-txt b{font-size:12.8px;font-weight:750;color:#fff;letter-spacing:-.01em}
+.pf-txt i{font-style:normal;font-size:11.2px;color:#8494AB;line-height:1.45}
+.pf-tool.is-here{background:rgba(43,98,240,.22);border-color:rgba(150,184,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.pf-tool.is-here .pf-ico{background:rgba(255,255,255,.12);color:#DCE8FF}
+.fn-base{position:relative;display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;max-width:1680px;margin:0 auto;padding:0 24px 26px;font-size:11.4px;color:#7B8BA1}
+
+/* modal */
+.modal-card{border-radius:18px;box-shadow:0 30px 70px -20px rgba(14,22,38,.45)}
+.modal-card h2{font-size:18px;font-weight:800;letter-spacing:-.025em}
+.modal-steps li{font-size:12.9px;line-height:1.7}
+
+/* responsive */
+@media (max-width:1360px){
+  .app{grid-template-columns:214px minmax(370px,430px) 1fr}
+}
+@media (max-width:1180px){
+  .app{grid-template-columns:212px 1fr}
+}
+@media (max-width:1040px){
+  .pf-family{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fn-legal{text-align:left}
+}
+@media (max-width:760px){
+  .topbar-in{padding:10px 12px;gap:8px}
+  .brand-mark{width:28px;height:28px;border-radius:9px}
+  .brand-name{font-size:13.8px}
+  .rail{background:#FAFBFD;padding:12px}
+  .form{padding:0 14px 24px}
+  .panel-head{padding:15px 14px 12px}
+  .panel-actions{padding:10px 14px}
+  .stage{padding:14px 10px 40px}
+  .pf-family{grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 14px}
+  .fn-top{padding:32px 14px 20px}
+  .fn-base{padding:0 14px 22px}
+  .footer-note{font-size:11.6px}
+}
+@media print{
+  .footer-note{display:none!important}
+}
+
+/* 좁은 화면: 하단 액션 바를 한 줄 스크롤로 */
+@media (max-width:560px){
+  .panel-actions{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
+  .panel-actions::-webkit-scrollbar{display:none}
+  .panel-actions .btn{flex:none;white-space:nowrap;padding:8px 11px;font-size:12.2px}
+  .panel-actions .grow{display:none}
+}
