@@ -416,7 +416,7 @@
   function fitPaper() {
     var paper = $('#paper'), wrap = $('.paper-wrap'), stage = $('#stage');
     if (!paper || !stage) return;
-    var pw = 210 * 3.7795;                       // A4 폭(px, 96dpi)
+    var pw = paper.offsetWidth || 210 * 3.7795;  // 실제 레이아웃 폭(모바일은 100%)
     var avail = wrap.clientWidth;                // 미리보기 영역의 실제 폭
     if (zoomed || avail <= 80) {
       // 크게 보기·인쇄 직전·숨은 패널: 원래 크기 그대로
