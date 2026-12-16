@@ -96,6 +96,13 @@ small,.micro,.cap,.caption{font-size:max(12px,.86em)}
   color:color-mix(in srgb,var(--pf-mate-1) 72%,#0B1118)}
 .pf-mate-note{margin:5px 0 0; font-size:12.5px; line-height:1.55; color:rgba(16,26,34,.56);
   letter-spacing:-.005em}
+/* 앱형 페이지(서식자판기)용 — 입력을 가리지 않게 한 단계 작게 */
+.pf-mate-guide--slim{margin-top:14px; padding:10px 16px 10px 10px; gap:12px; max-width:100%}
+.pf-mate-guide--slim .pf-mate-art svg{width:46px; height:46px}
+.pf-mate-guide--slim .pf-mate-name{margin-bottom:2px}
+.pf-mate-guide--slim .pf-mate-name span{display:none}
+.pf-mate-guide--slim .pf-mate-line{font-size:13.4px; line-height:1.5}
+.pf-mate-guide--slim .pf-mate-note{display:none}
 .pf-mate-guide--dark{
   background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.045));
   border-color:rgba(255,255,255,.14);
@@ -251,7 +258,7 @@ small,.micro,.cap,.caption{font-size:max(12px,.86em)}
     
 <!-- pf-mate:start -->
 <div class="pf-mate-wrap">
-  <aside class="pf-mate-guide no-print" style="--pf-mate-1:#2456E6;--pf-mate-2:#7FA4FF" aria-label="딸깍이 안내">
+  <aside class="pf-mate-guide pf-mate-guide--slim no-print" style="--pf-mate-1:#2456E6;--pf-mate-2:#7FA4FF" aria-label="딸깍이 안내">
     <div class="pf-mate-art"><svg class="pf-mate-svg" viewBox="0 0 120 120" width="96" height="96" role="presentation" focusable="false" aria-hidden="true">
     <defs>
       <linearGradient id="pmbforms" x1=".12" y1="0" x2=".88" y2="1">
